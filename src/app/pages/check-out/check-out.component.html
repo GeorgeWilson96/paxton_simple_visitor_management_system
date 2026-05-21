@@ -1,0 +1,71 @@
+<div class="checkout-page">
+  <div class="page-header">
+    <h1>Check Out</h1>
+    <span class="p-input-icon-left search-wrap">
+      <i class="pi pi-search"></i>
+      <input
+        #searchInput
+        pInputText
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+        placeholder="Search by name, company or badge…"
+        class="search-input"
+      />
+    </span>
+  </div>
+
+  @if (!search().trim()) {
+    <div class="empty-state">
+      <i class="pi pi-search empty-icon"></i>
+      <p>Search for a name, company or badge number to find someone to check out.</p>
+    </div>
+  } @else if (filtered().length === 0) {
+    <div class="empty-state">
+      <i class="pi pi-times-circle empty-icon"></i>
+      <p>No results for "<strong>{{ search() }}</strong>".</p>
+    </div>
+  } @else {
+    <div class="visitor-grid">
+      @for (v of filtered(); track v.id) {
+        <p-card styleClass="visitor-card">
+          <div class="card-top">
+            <div class="visitor-avatar">
+              {{ v.firstName[0] }}{{ v.lastName[0] }}
+            </div>
+            <div class="visitor-info">
+              <span class="visitor-name">{{ v.firstName }} {{ v.lastName }}</span>
+              @if (v.company) {
+                <span class="visitor-company">{{ v.company }}</span>
+              }
+            </div>
+            <p-tag [value]="v.badgeNumber" severity="info" styleClass="badge-tag" />
+          </div>
+
+          <div class="card-details">
+            <div class="detail-row">
+              <i class="pi pi-user"></i>
+              <span>Host: <strong>{{ v.hostName }}</strong></span>
+            </div>
+            <div class="detail-row">
+              <i class="pi pi-briefcase"></i>
+              <span>{{ v.purpose }}</span>
+            </div>
+            <div class="detail-row">
+              <i class="pi pi-clock"></i>
+              <span>Arrived {{ v.checkInTime | date:'HH:mm, d MMM' }}</span>
+            </div>
+          </div>
+
+          <p-button
+            label="Check Out"
+            icon="pi pi-sign-out"
+            severity="warn"
+            styleClass="checkout-btn"
+            [fluid]="true"
+            (onClick)="checkOut(v)"
+          />
+        </p-card>
+      }
+    </div>
+  }
+</div>

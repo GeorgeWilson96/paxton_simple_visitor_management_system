@@ -1,0 +1,51 @@
+<div class="page-header">
+  <button class="back-btn" (click)="back.emit()">
+    <i class="pi pi-arrow-left"></i> Back
+  </button>
+  <h1>Staff Check In</h1>
+</div>
+
+<div class="form-center">
+<p-card styleClass="form-card">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <p class="intro">Select your name to check in.</p>
+
+    <div class="field">
+      <label for="member">Who are you? <span class="required">*</span></label>
+      @if (staffService.loading()) {
+        <p-progressSpinner styleClass="staff-spinner" strokeWidth="4" />
+      } @else if (staffService.error()) {
+        <p-message severity="warn" [text]="'Could not load staff: ' + staffService.error()" />
+      } @else {
+        <p-select
+          id="member"
+          formControlName="member"
+          [options]="staffService.members()"
+          optionLabel="name"
+          placeholder="Select your name…"
+          [filter]="true"
+          filterBy="name,department"
+          styleClass="w-full"
+        >
+          <ng-template #option let-s>
+            <div class="staff-option">
+              <span class="staff-name">{{ s.name }}</span>
+              <span class="staff-dept">{{ s.department }}</span>
+            </div>
+          </ng-template>
+          <ng-template #selectedItem let-s>
+            {{ s.name }} <span class="staff-dept-inline">({{ s.department }})</span>
+          </ng-template>
+        </p-select>
+      }
+      @if (submitted && form.controls.member.errors?.['required']) {
+        <p-message severity="error" text="Please select your name" />
+      }
+    </div>
+
+    <div class="form-actions">
+      <p-button type="submit" label="Check In" icon="pi pi-user-plus" severity="success" [fluid]="true" />
+    </div>
+  </form>
+</p-card>
+</div>

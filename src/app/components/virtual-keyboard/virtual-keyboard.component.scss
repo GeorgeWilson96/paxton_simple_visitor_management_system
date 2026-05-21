@@ -1,0 +1,108 @@
+@import 'simple-keyboard/build/css/index.css';
+
+.keyboard-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: #e8eaf0;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+  padding: 0.5rem 0.5rem 0.75rem;
+
+  /* Hidden by default — slides up when an input is focused */
+  transform: translateY(100%);
+  transition: transform 0.2s ease;
+
+  &.keyboard-visible {
+    transform: translateY(0);
+  }
+}
+
+/* ── Override simple-keyboard theme ── */
+:host ::ng-deep .vms-keyboard {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+
+  /* Ensure the inner rows container fills the panel */
+  .hg-rows {
+    width: 100%;
+  }
+
+  .hg-row {
+    display: flex;
+    width: 100%;
+    gap: 5px;
+    margin-bottom: 5px;
+    align-items: stretch;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  /* Base key — grows and shrinks freely to fill the row */
+  .hg-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;   /* equal share, basis 0 so sizing is purely proportional */
+    min-width: 0;  /* allow shrinking past browser default */
+    height: 50px;
+    padding: 0;
+    border-radius: 8px;
+    border: none;
+    background: #fff;
+    color: #1a1a2e;
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s;
+
+    span { pointer-events: none; }
+
+    &:hover  { background: #f0f0f8; }
+    &:active { background: #d8d8e8; }
+  }
+
+  /* Wider action keys: backspace and shift get 2× share */
+  .key-action {
+    flex: 2 1 0;
+    background: #c5cae9;
+    font-size: 1.15rem;
+
+    &:hover  { background: #b3bae4; }
+    &:active { background: #9fa8da; }
+  }
+
+  /* Space bar gets 5× share so it dominates the bottom row */
+  .key-space {
+    flex: 5 1 0;
+  }
+
+  /* Next (tab) button */
+  .key-tab {
+    flex: 2 1 0;
+    background: var(--p-primary-color, #3f51b5);
+    color: #fff;
+    font-size: 0.85rem;
+
+    &:hover  { filter: brightness(1.1); }
+    &:active { filter: brightness(0.9); }
+  }
+
+  /* Close button */
+  .key-close {
+    flex: 1.5 1 0;
+    background: #ef5350;
+    color: #fff;
+    font-size: 0.85rem;
+
+    &:hover  { background: #e53935; }
+    &:active { background: #c62828; }
+  }
+}

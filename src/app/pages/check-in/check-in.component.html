@@ -1,0 +1,22 @@
+<div class="checkin-page">
+  @if (mode() === null) {
+    <div class="type-select">
+      <div class="type-card visitor-card" (click)="selectMode('visitor')">
+        <i class="pi pi-user"></i>
+        <span>Visitor</span>
+      </div>
+      <div class="type-card staff-card" (click)="selectMode('staff')">
+        <i class="pi pi-id-card"></i>
+        <span>Staff Member</span>
+      </div>
+    </div>
+  }
+
+  @if (mode() === 'visitor') {
+    <app-visitor-form (back)="back()" />
+  }
+
+  @if (mode() === 'staff') {
+    <app-staff-form (back)="back()" />
+  }
+</div>

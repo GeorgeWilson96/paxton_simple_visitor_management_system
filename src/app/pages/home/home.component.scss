@@ -1,0 +1,47 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0;
+}
+
+.home-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+  user-select: none;
+
+  i {
+    font-size: 5rem;
+    opacity: 0.9;
+  }
+
+  span {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.check-in-card {
+  background: var(--vms-checkin-tile, #43a047);
+  color: #fff;
+}
+
+.check-out-card {
+  background: var(--vms-checkout-tile, #fb8c00);
+  color: #fff;
+}

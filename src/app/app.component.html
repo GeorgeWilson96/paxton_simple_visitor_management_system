@@ -1,0 +1,33 @@
+<p-toast />
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-brand">
+      @if (cfg.config().logoUrl) {
+        <img [src]="cfg.config().logoUrl" class="topbar-logo-img" alt="logo" />
+      } @else {
+        <i class="pi pi-building"></i>
+      }
+      <span>{{ cfg.config().title }}</span>
+    </div>
+    <nav class="topbar-nav">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact }"
+          class="nav-link"
+        >
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </header>
+
+  <main class="page-body" [class.keyboard-open]="ks.visible()">
+    <router-outlet />
+  </main>
+</div>
+
+<app-virtual-keyboard />
